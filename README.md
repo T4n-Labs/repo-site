@@ -2,7 +2,7 @@
 
 Website Repository **T4n OS** - Distro Linux sederhana berbasis [Void Linux](https://voidlinux.org), dikelola dengan `xbps`.
 
-🌐 **https://repo.t4nlabs.web.id**
+🌐 **https://repo-web.t4nlabs.web.id**
 
 ## Repositories
 
@@ -22,7 +22,7 @@ xbps-install -S
 ```
 
 > Ganti URL & nama `.conf` sesuai repo dan arsitektur yang diinginkan.
-> Daftar lengkap semua perintah tersedia di [website](https://repo.t4nlabs.web.id).
+> Daftar lengkap semua perintah tersedia di [website](https://repo-web.t4nlabs.web.id).
 
 ## Struktur
 
