@@ -1,265 +1,132 @@
-<!doctype html>
-<!--
-  ============================================================
-  T4n OS — Package Repository · HOMEPAGE
-  ============================================================
-  Halaman    : Beranda (simple, TANPA fitur search)
-  Style      : assets/style.css  (tema Everforest Dark)
-  Script     : assets/script.js  (render kartu + installer interaktif)
-  Live       : https://repo-web.t4nlabs.web.id
-  SEO        : meta lengkap (OG/Twitter), canonical, robots meta,
-               JSON-LD (WebSite + Organization + ItemList),
-               robots.txt & sitemap.xml utk subdomain repo
-
-  Struktur halaman:
-    1. <header>  — brand + navigasi ke 4 halaman search + GitHub
-    2. #install  — HERO        : judul, tagline, CTA
-    3. .repos    — REPO CARDS  : diisi otomatis oleh script.js (#repoGrid)
-    4. #install  — CARA PASANG : picker repo/arch + terminal perintah + <details> daftar semua perintah (#allCmds)
-    5. <footer>  — copyright
-
-  Elemen yang WAJIB ada (dipakai assets/script.js):
-    #cmd, #repoGrid, #repoTabs, #archTabs, #repoUrl,
-    #confName, #copyInstall, #allCmds, #toast
-
-  Catatan:
-    - Halaman search untuk tiap repo ada di site/{glibc,musl,server,security}.html
-    - state (repo & arch terpilih) disinkronkan ke URL hash:
-      #repo=glibc&arch=x86_64
-  ============================================================
--->
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <!-- Karakter & viewport: wajib paling atas agar rendering konsisten -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <!-- ===== KARAKTER & VIEWPORT ===== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Identitas halaman & SEO -->
-    <title>T4n OS Package Repository | Repo XBPS Berbasis Void Linux</title>
-    <meta
-      name="description"
-      content="Repository paket resmi T4n OS berbasis Void Linux. Jelajahi repo glibc, musl, server, security untuk x86_64, i686, aarch64, armv6l, dan armv7l via XBPS." />
-    <meta name="author" content="T4n Labs" />
-    <meta
-      name="keywords"
-      content="t4n os repository, repo void linux, xbps repository, repo paket glibc, repo musl, distro linux indonesia" />
-    <!-- Crawling: indeks penuh + preview gambar besar di hasil pencarian -->
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <!-- Canonical: cegah duplikasi *.github.io vs custom domain -->
-    <link rel="canonical" href="https://repo-web.t4nlabs.web.id/" />
+  <!-- ===== IDENTITAS HALAMAN & SEO (Dari versi sebelumnya) ===== -->
+  <title>T4n OS Package Repository | Repo XBPS Berbasis Void Linux</title>
+  <meta name="description" content="Repository paket resmi T4n OS berbasis Void Linux. Jelajahi repo glibc, musl, server, security untuk x86_64, i686, aarch64, armv6l, dan armv7l via XBPS." />
+  <meta name="author" content="T4n Labs" />
+  <meta name="keywords" content="t4n os repository, repo void linux, xbps repository, repo paket glibc, repo musl, distro linux indonesia" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://repo.t4nlabs.web.id/" />
+  <meta name="theme-color" content="#0d1117" />
 
-    <!-- Warna tema browser mobile (Everforest bg) -->
-    <meta name="theme-color" content="#121816" />
+  <!-- ===== OPEN GRAPH ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="T4n OS" />
+  <meta property="og:title" content="T4n OS Package Repository | Repo XBPS Berbasis Void Linux" />
+  <meta property="og:description" content="Repository paket resmi T4n OS berbasis Void Linux. Jelajahi repo glibc, musl, server, security untuk x86_64, i686, aarch64, armv6l, dan armv7l via XBPS." />
+  <meta property="og:url" content="https://repo.t4nlabs.web.id/" />
+  <meta property="og:image" content="https://repo.t4nlabs.web.id/src/logo.png" />
+  <meta property="og:locale" content="id_ID" />
 
-    <!-- ===== OPEN GRAPH: preview saat link dibagikan (WA/Discord/FB) ===== -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="T4n OS" />
-    <meta property="og:title" content="T4n OS Package Repository | Repo XBPS Berbasis Void Linux" />
-    <meta
-      property="og:description"
-      content="Repository paket resmi T4n OS berbasis Void Linux. Jelajahi repo glibc, musl, server, security untuk x86_64, i686, aarch64, armv6l, dan armv7l via XBPS." />
-    <meta property="og:url" content="https://repo-web.t4nlabs.web.id/" />
-    <meta property="og:image" content="https://repo-web.t4nlabs.web.id/assets/logo.png" />
-    <meta property="og:locale" content="id_ID" />
+  <!-- ===== TWITTER CARD ===== -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="T4n OS Package Repository | Repo XBPS Berbasis Void Linux" />
+  <meta name="twitter:description" content="Repository paket resmi T4n OS berbasis Void Linux. Jelajahi repo glibc, musl, server, security untuk x86_64, i686, aarch64, armv6l, dan armv7l via XBPS." />
+  <meta name="twitter:image" content="https://repo.t4nlabs.web.id/src/logo.png" />
 
-    <!-- ===== TWITTER CARD ===== -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="T4n OS Package Repository | Repo XBPS Berbasis Void Linux" />
-    <meta
-      name="twitter:description"
-      content="Repository paket resmi T4n OS berbasis Void Linux. Jelajahi repo glibc, musl, server, security untuk x86_64, i686, aarch64, armv6l, dan armv7l via XBPS." />
-    <meta name="twitter:image" content="https://repo-web.t4nlabs.web.id/assets/logo.png" />
+  <!-- ===== STRUCTURED DATA (schema.org JSON-LD) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": "https://repo.t4nlabs.web.id/#website", "name": "T4n OS Package Repository", "url": "https://repo.t4nlabs.web.id/", "inLanguage": "id-ID", "publisher": { "@id": "https://t4nos.t4nlabs.web.id/#organization" } },
+      { "@type": "Organization", "@id": "https://t4nos.t4nlabs.web.id/#organization", "name": "T4n Labs", "url": "https://t4nos.t4nlabs.web.id/", "logo": "https://repo.t4nlabs.web.id/src/logo.png", "sameAs": ["https://github.com/T4n-Labs", "https://gitlab.com/t4n-labs"] },
+      { "@type": "ItemList", "@id": "https://repo.t4nlabs.web.id/#repositories", "name": "Repository Paket T4n OS", "description": "Repository paket XBPS dengan dukungan beragam arsitektur.", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Search Packages", "url": "https://repo.t4nlabs.web.id/src/search.html" } ] }
+    ]
+  }
+  </script>
 
-    <!-- ===== STRUCTURED DATA (schema.org JSON-LD) =====
-         @graph: WebSite + Organization + ItemList.
-         Organization memakai @id yang SAMA dengan situs utama
-         t4nos.t4nlabs.web.id agar entitas Google tergabung. -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://repo-web.t4nlabs.web.id/#website",
-          "name": "T4n OS Package Repository",
-          "url": "https://repo-web.t4nlabs.web.id/",
-          "inLanguage": "id-ID",
-          "publisher": { "@id": "https://t4nos.t4nlabs.web.id/#organization" }
-        },
-        {
-          "@type": "Organization",
-          "@id": "https://t4nos.t4nlabs.web.id/#organization",
-          "name": "T4n Labs",
-          "url": "https://t4nos.t4nlabs.web.id/",
-          "logo": "https://repo-web.t4nlabs.web.id/assets/logo.png",
-          "sameAs": [
-            "https://github.com/T4n-Labs",
-            "https://gitlab.com/t4n-labs",
-            "https://www.instagram.com/t4n_labs",
-            "https://discord.gg/yM5s7RWBxq"
-          ]
-        },
-        {
-          "@type": "ItemList",
-          "@id": "https://repo-web.t4nlabs.web.id/#repositories",
-          "name": "Repository Paket T4n OS",
-          "description": "Empat repository paket XBPS: glibc, musl, server, dan security.",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Repo glibc", "url": "https://repo-web.t4nlabs.web.id/site/glibc.html" },
-            { "@type": "ListItem", "position": 2, "name": "Repo musl", "url": "https://repo-web.t4nlabs.web.id/site/musl.html" },
-            { "@type": "ListItem", "position": 3, "name": "Repo server", "url": "https://repo-web.t4nlabs.web.id/site/server.html" },
-            { "@type": "ListItem", "position": 4, "name": "Repo security", "url": "https://repo-web.t4nlabs.web.id/site/security.html" }
-          ]
-        }
-      ]
-    }
-    </script>
+  <!-- ===== ASET STATIS ===== -->
+  <link rel="icon" type="image/png" href="src/logo.png" />
+  <link rel="stylesheet" href="src/css/style.css" />
 
-    <!-- Aset statis: logo + stylesheet tema Everforest -->
-    <link rel="icon" type="image/png" href="assets/logo.png" />
-    <link rel="stylesheet" href="assets/style.css" />
-  </head>
-  <body>
-    <!-- ======================================================
-         HEADER — sticky navbar
-         .brand : logo teks "T4nOS" (aksen hijau via <b>)
-         nav    : link ke 4 halaman search + link GitHub org
-         ====================================================== -->
-    <header>
-      <div class="wrap bar">
-        <a class="brand" href="index.html">
-          <img class="brand-logo" src="assets/logo.png" alt="Logo T4n OS" />
-          <span>T4n<b>OS</b></span>
+  <!-- Phosphor Icons via CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <!-- NAVBAR: Logo T4nOS di kiri, navigasi di kanan -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="http://t4nlabs.web.id" target="_blank">
+        <img src="src/logo.png" alt="T4nOS Logo" class="nav-logo">
+        T4nOS
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <a href="#">
+          <i class="ph-bold ph-house"></i> Home
         </a>
-        <nav aria-label="Navigasi utama">
-          <!-- Navigasi: satu halaman search per repository -->
-          <a href="site/glibc.html">glibc</a>
-          <a href="site/musl.html">musl</a>
-          <a href="site/security.html">security</a>
-          <a href="site/server.html">server</a>
+      </li>
+      <li>
+        <a href="src/search.html"> <!-- Ganti ke search.html untuk file di folder src/ -->
+          <i class="ph-bold ph-magnifying-glass"></i> Search
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/T4n-Labs" target="_blank" rel="noopener" class="nav-icon-link">
+          <i class="ph-bold ph-github-logo"></i> Github
+        </a>
+      </li>
+    </ul>
+  </nav>
 
-          <!-- Link eksternal: organisasi GitHub (logo inline SVG,
-               warna mengikuti teks lewat fill:currentColor di CSS) -->
-          <a
-            class="gh"
-            href="https://github.com/T4n-Labs"
-            target="_blank"
-            rel="noopener">
-            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path
-                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
-            </svg>
-            GitHub
-          </a>
-        </nav>
-      </div>
-    </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Repository T4n OS</h1>
+      <p>
+        Sumber paket <strong>XBPS</strong> untuk distribusi T4n OS.
+        Mendukung beragam arsitektur dengan pilihan libc <code>glibc</code> maupun <code>musl</code>.
+      </p>
+      <a href="src/search.html" class="btn">
+      <i class="ph-bold ph-magnifying-glass"></i> Cari Paket
+    </a>
+    </section>
 
-    <main class="wrap">
-      <!-- ======================================================
-           SECTION 1 — HERO
-           .crumb : baris terminal palsu; #cmd diketik otomatis
-                    oleh typeCmd() di script.js
-           .cta   : tombol utama → halaman search glibc,
-                    tombol sekunder → anchor #install di bawah
-           ====================================================== -->
-      <section class="hero">
-        <p class="crumb">
-          t4nlabs@t4nos:~$ <span id="cmd"></span><span class="caret"></span>
-        </p>
-        <h1>Simple. Rolling.<br /><em>Void-based.</em></h1>
-        <p class="sub">
-          Repository Package <b>T4n OS</b> - <b>Void Linux</b>, dikelola dengan
-          <b>xbps</b>.
-        </p>
-        <p class="sub"><b>@T4n-Labs</b></p>
-        <div class="cta">
-          <a class="btn" href="site/glibc.html">Search Package →</a>
-          <a class="btn ghost" href="#install">Cara pasang repo</a>
-        </div>
-      </section>
+    <section class="archs-section">
+      <h2>Arsitektur yang Didukung</h2>
+      <div class="archs-grid" id="archsGrid"></div>
+    </section>
 
-      <!-- ======================================================
-           SECTION 2 — REPO CARDS
-           #repoGrid dikosongkan secara sengaja: diisi otomatis
-           oleh renderCards() dari data REPOS di script.js
-           (1 kartu = 1 repo, link ke site/<key>.html)
-           ====================================================== -->
-      <section class="repos">
-        <h2>Repositori Paket T4n OS</h2>
-        <div class="repo-grid" id="repoGrid"></div>
-      </section>
+    <section class="install-section">
+      <h2>Cara Pasang Repository</h2>
+      <h3>a. Manual</h3>
+      <pre><code>sudo mkdir -p /etc/xbps.d
+echo "repository=https://repo.t4nlabs.web.id/$(xbps-uhelper arch)"  | sudo tee /etc/xbps.d/10-t4nos.conf
+sudo xbps-install -S</code></pre>
 
-      <!-- ======================================================
-           SECTION 3 — CARA PASANG (installer interaktif)
-           Alur: pilih repo (#repoTabs) → pilih arch (#archTabs)
-                 → perintah di terminal (.term) ikut ter-update
-                 → tombol #copyInstall menyalin 3 baris perintah.
+      <h3>b. Auto</h3>
+      <pre><code>curl -fsSL https://repo.t4nlabs.web.id/setup.sh | sudo sh</code></pre>
+    </section>
+  </main>
 
-           #repoUrl  : URL repo sesuai pilihan (diisi renderCmd())
-           #confName : nama file .conf, mis. 10-glibc.conf
-           #allCmds  : <details> rekap SEMUA perintah semua repo
-                       (dibangun oleh buildAllCmds(), masing-masing
-                       baris punya tombol copy sendiri)
-           ====================================================== -->
-      <section class="install" id="install">
-        <h2>Cara pasang repository T4n OS</h2>
+  <!-- FOOTER: Logo mengarah ke t4nlabs.web.id -->
+  <footer>
+    <p>
+      &copy; 2026 
+      <a href="https://t4nlabs.web.id" target="_blank" rel="noopener">
+        <img src="src/logo.png" alt="T4n Labs Logo" class="footer-logo"> T4n Labs
+      </a>. 
+      Project Community. Built based on <a href="https://voidlinux.org/" target="_blank" rel="noopener">Void Linux</a>.
+    </p>
+  </footer>
 
-        <!-- Baris tab 1: pilih repository (glibc/musl/server/security) -->
-        <div
-          class="inst-row"
-          id="repoTabs"
-          role="tablist"
-          aria-label="Pilih repository"></div>
-
-        <!-- Baris tab 2: pilih arsitektur (x86_64/i686/...) -->
-        <div
-          class="inst-row small"
-          id="archTabs"
-          role="tablist"
-          aria-label="Pilih arsitektur"></div>
-
-        <!-- Terminal preview: perintah final sesuai pilihan di atas -->
-        <div class="term">
-          <div class="tline">
-            <span class="tp">$</span> mkdir -p /etc/xbps.d
-          </div>
-          <div class="tline">
-            <span class="tp">$</span> echo 'repository=<span id="repoUrl"></span
-            >' | sudo tee /etc/xbps.d/<span id="confName"></span>
-          </div>
-          <div class="tline"><span class="tp">$</span> xbps-install -Su</div>
-          <button class="copy" id="copyInstall">copy ⧉</button>
-        </div>
-
-        <!-- Rekap lengkap semua perintah (fallback jika user
-             tidak mau klik-klik, tinggal copy manual) -->
-        <details class="all-cmd">
-          <summary>Semua perintah - semua repo &amp; arsitektur</summary>
-          <div id="allCmds"></div>
-        </details>
-      </section>
-    </main>
-
-    <!-- FOOTER — copyright -->
-    <footer>
-      <div class="wrap foot">
-        <p>
-          &copy; 2026 <a href="https://t4nos.t4nlabs.web.id/">T4n Labs</a>.
-          Project Community. Built based on
-          <a href="https://voidlinux.org/" target="_blank" rel="noopener">Void Linux</a>.
-        </p>
-      </div>
-    </footer>
-
-    <!-- Toast notifikasi: dipakai feedback tombol copy
-         (muncul via class .show, dikontrol toast() di script.js) -->
-    <div id="toast" class="toast"></div>
-
-    <!-- Script utama homepage — taruh di akhir <body> agar
-         seluruh DOM sudah ada saat boot() dijalankan -->
-    <script src="assets/script.js"></script>
-  </body>
+  <script src="src/js/main.js"></script>
+  <script>
+    // Render archs grid
+    const grid = document.getElementById('archsGrid');
+    grid.innerHTML = ARCHS.map(a => {
+      const libc = getLibc(a);
+      return `<a class="arch-card" href="src/search.html?arch=${encodeURIComponent(a)}">
+        <strong>${a}</strong>
+        <span class="badge libc-${libc}">${libc}</span>
+      </a>`;
+    }).join('');
+  </script>
+</body>
 </html>

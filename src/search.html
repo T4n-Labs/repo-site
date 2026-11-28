@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Package — T4n OS</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Phosphor Icons via CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="http://t4nlabs.web.id" target="_blank">
+        <img src="logo.png" alt="T4nOS Logo" class="nav-logo">
+        T4nOS
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li>
+        <a href="../index.html">
+          <i class="ph-bold ph-house"></i> Home
+        </a>
+      </li>
+      <li>
+        <a href="#"> <!-- Ganti ke search.html untuk file di folder src/ -->
+          <i class="ph-bold ph-magnifying-glass"></i> Search
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/T4n-Labs" target="_blank" rel="noopener" class="nav-icon-link">
+          <i class="ph-bold ph-github-logo"></i> Github
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1>Cari Paket</h1>
+    <p class="subtitle">Telusuri paket XBPS T4n OS berdasarkan nama, deskripsi, atau maintainer.</p>
+
+    <div class="search-controls">
+      <div class="arch-pills" id="archPills"></div>
+      <div class="search-input">
+        <input type="text" id="searchQuery" placeholder="Cari: nama / deskripsi / maintainer..." autocomplete="off">
+        <select id="searchField">
+          <option value="all">Cari di: Semua</option>
+          <option value="name">Nama</option>
+          <option value="desc">Deskripsi</option>
+          <option value="maintainer">Maintainer</option>
+        </select>
+        <select id="categoryFilter">
+          <option value="all">Semua Kategori</option>
+          <option value="template">template</option>
+          <option value="xbps">xbps</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results-info" id="resultsInfo"></div>
+
+    <div class="results">
+      <p class="status" id="status">Memuat data...</p>
+      <table class="pkg-table" id="pkgTable" style="display:none">
+        <thead>
+          <tr>
+            <th>pkgname</th><th>version</th><th>Libc</th><th>Size</th><th>maintainer</th><th>kategori</th>
+          </tr>
+        </thead>
+        <tbody id="pkgBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 
+      <a href="https://t4nlabs.web.id" target="_blank" rel="noopener">
+        <img src="logo.png" alt="T4n Labs Logo" class="footer-logo"> T4n Labs
+      </a>. 
+      Project Community. Built based on <a href="https://voidlinux.org/" target="_blank" rel="noopener">Void Linux</a>.
+    </p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
