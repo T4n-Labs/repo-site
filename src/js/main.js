@@ -53,14 +53,14 @@ function formatSize(bytes) {
  * @param {string} version - string versi XBPS
  * @returns {object} { version: string, revision: string }
  */
-function parseVersionRev(version) {
-  if (!version) return { version: '-', revision: '1' };
-  const idx = String(version).indexOf('_');
-  if (idx === -1) return { version: String(version), revision: '1' };
-  return {
-    version: String(version).substring(0, idx),
-    revision: String(version).substring(idx + 1)
-  };
+// function parseVersionRev(version) {
+//   if (!version) return { version: '-', revision: '1' };
+//   const idx = String(version).indexOf('_');
+//   if (idx === -1) return { version: String(version), revision: '1' };
+//   return {
+//     version: String(version).substring(0, idx),
+//     revision: String(version).substring(idx + 1)
+//   };
 }
 
 /**
