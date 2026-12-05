@@ -61,7 +61,7 @@ function formatSize(bytes) {
 //     version: String(version).substring(0, idx),
 //     revision: String(version).substring(idx + 1)
 //   };
-}
+// }
 
 /**
  * Escape HTML untuk mencegah XSS
