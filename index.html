@@ -44,17 +44,11 @@
             
             <h3 data-i18n="home.manual">a. Manual</h3>
 <pre><code>sudo mkdir -p /etc/xbps.d
-echo "repository=https://repo.t4nlabs.web.id/$(xbps-uhelper arch)" \
-    | sudo tee /etc/xbps.d/10-t4nos.conf
+echo "repository=https://repo.t4nlabs.web.id/$(xbps-uhelper arch)" | sudo tee /etc/xbps.d/10-t4nos.conf
 sudo xbps-install -S</code></pre>
 
             <h3 data-i18n="home.auto">b. Auto (One Command)</h3>
 <pre><code>curl -fsSL https://repo.t4nlabs.web.id/setup.sh | sudo sh</code></pre>
-
-            <h3 data-i18n="home.verify">c. Verify</h3>
-<pre><code>xbps-query -l | grep -i t4n
-# or test install:
-sudo xbps-install -S tpkg</code></pre>
         </section>
     </main>
 
