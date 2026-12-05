@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search Package — T4n OS</title>
-    <link rel="icon" type="image/png" href="logo.png" />
+    <meta name="description" content="Search T4n OS XBPS packages">
+    <title data-i18n-title="search.title">Search Package — T4n OS</title>
+    <link rel="icon" href="logo.png" type="image/png">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 </head>
@@ -17,49 +18,50 @@
             </a>
         </div>
         <ul class="nav-links">
-            <li><a href="../index.html"><i class="ph-bold ph-house"></i> Home</a></li>
-            <li><a href="#"><i class="ph-bold ph-magnifying-glass"></i> Search</a></li>
-            <li><a href="https://github.com/T4n-Labs" target="_blank" rel="noopener"><i class="ph-bold ph-github-logo"></i> Github</a></li>
+            <li><a href="../index.html"><i class="ph-bold ph-house"></i> <span data-i18n="nav.home">Home</span></a></li>
+            <li><a href="#"><i class="ph-bold ph-magnifying-glass"></i> <span data-i18n="nav.search">Search</span></a></li>
+            <li><a href="https://github.com/T4n-Labs" target="_blank" rel="noopener"><i class="ph-bold ph-github-logo"></i> <span data-i18n="nav.github">Github</span></a></li>
+            <li><div id="langSwitcher"></div></li>
         </ul>
     </nav>
 
     <main class="container">
-        <h1>Cari Paket</h1>
-        <p class="subtitle">Telusuri paket XBPS T4n OS berdasarkan nama, deskripsi, atau maintainer.</p>
+        <h1 data-i18n="search.title">Search Packages</h1>
+        <p class="subtitle" data-i18n="search.subtitle">Browse T4n OS XBPS packages by name, description, or maintainer.</p>
 
         <div class="search-controls">
             <div class="arch-pills" id="archPills"></div>
             
             <div class="search-input">
-                <input type="text" id="searchQuery" placeholder="Ketik nama paket...">
+                <input type="text" id="searchQuery" data-i18n="search.placeholder" placeholder="Type package name...">
                 <select id="searchField">
-                    <option value="all">Cari di: Semua</option>
-                    <option value="name">Nama</option>
-                    <option value="desc">Deskripsi</option>
-                    <option value="maintainer">Maintainer</option>
+                    <option value="all" data-i18n="search.fieldAll">Search in: All</option>
+                    <option value="name" data-i18n="search.fieldName">Name</option>
+                    <option value="desc" data-i18n="search.fieldDesc">Description</option>
+                    <option value="maintainer" data-i18n="search.fieldMaint">Maintainer</option>
                 </select>
                 <select id="categoryFilter">
-                    <option value="all">Semua Kategori</option>
-                    <option value="template">template</option>
-                    <option value="xbps">xbps</option>
+                    <option value="all" data-i18n="search.catAll">All Categories</option>
+                    <option value="template" data-i18n="search.catTemplate">template</option>
+                    <option value="xbps" data-i18n="search.catXbps">xbps</option>
                 </select>
             </div>
         </div>
 
-        <div id="status" class="status">Memuat data...</div>
+        <div id="status" class="status" data-i18n="search.loading">Loading...</div>
         <div id="resultsInfo" class="results-info"></div>
         
         <div class="results">
             <table id="pkgTable" class="pkg-table" style="display: none;">
                 <thead>
                     <tr>
-                        <th>pkgname</th>
-                        <th>version</th>
-                        <th>revision</th>
-                        <th>Libc</th>
-                        <th>Size</th>
-                        <th>maintainer</th>
-                        <th>kategori</th>
+                        <th data-i18n="search.colPkgname">pkgname</th>
+                        <th data-i18n="search.colVersion">version</th>
+                        <th data-i18n="search.colRevision">revision</th>
+                        <th data-i18n="search.colLibc">Libc</th>
+                        <th data-i18n="search.colSize">Size</th>
+                        <th data-i18n="search.colMaintainer">maintainer</th>
+                        <th data-i18n="search.colCategory">category</th>
                     </tr>
                 </thead>
                 <tbody id="pkgBody"></tbody>
@@ -74,11 +76,12 @@
                 <img src="logo.png" alt="T4n Labs" class="footer-logo">
                 T4n Labs
             </a>. 
-            Project Community. Built based on 
+            <span data-i18n="footer.project">Project Community. Built based on</span>
             <a href="https://voidlinux.org/" target="_blank" rel="noopener">Void Linux</a>.
         </p>
     </footer>
 
+    <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
     <script src="js/search.js"></script>
 </body>
