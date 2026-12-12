@@ -6,6 +6,8 @@
  * - Kode universal yang dipakai di semua halaman.
  * - REPO_BASE diarahkan ke endpoint Cloudflare Worker / JSON repo.
  * - Sistem caching localStorage TTL 1 jam.
+ * - Cache Busting: URL fetch ditambahkan parameter ?t= (timestamp)
+ *   agar browser/Cloudflare tidak menyajikan data JSON yang basi.
  * - i18n support: English (default) + Indonesian
  * ============================================================
  */
@@ -22,7 +24,7 @@ const ARCHS = [
 const REPO_BASE = 'https://repo.t4nlabs.web.id/json';
 const GITHUB_TEMPLATE_BASE = 'https://github.com/T4n-Labs/repo-t4nos/blob/main/pkg-template';
 
-const CACHE_TTL = 3600000;  // 1 jam
+const CACHE_TTL = 3600000;  // 1 jam (dalam milidetik)
 const FETCH_TIMEOUT = 15000; // 15 detik
 
 function getLibc(arch) {
@@ -62,6 +64,7 @@ async function fetchPackages(arch) {
     const cacheKey = `t4nos_pkgs_${arch}`;
     const now = Date.now();
 
+    // 1. Cek cache localStorage terlebih dahulu
     const cachedRaw = localStorage.getItem(cacheKey);
     if (cachedRaw) {
         try {
@@ -69,10 +72,14 @@ async function fetchPackages(arch) {
             if (cached.timestamp && (now - cached.timestamp < CACHE_TTL)) {
                 return cached.data;
             }
-        } catch (e) { /* cache rusak */ }
+        } catch (e) { 
+            // Abaikan jika cache rusak, lanjut fetch dari network
+        }
     }
 
-    const url = `${REPO_BASE}/${arch}/packages.json`;
+    // 2. Cache Busting: Tambahkan parameter waktu (menit) agar Cloudflare/Browser selalu fetch data terbaru
+    const url = `${REPO_BASE}/${arch}/packages.json?t=${Math.floor(now / 60000)}`;
+    
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
 
@@ -84,12 +91,16 @@ async function fetchPackages(arch) {
             }
             throw new Error(`HTTP ${resp.status} — ${resp.statusText}`);
         }
+        
         const data = await resp.json();
         const list = Array.isArray(data) ? data : (data.packages || data.packages_json || []);
 
+        // 3. Simpan data terbaru ke cache
         try {
             localStorage.setItem(cacheKey, JSON.stringify({ timestamp: now, data: list }));
-        } catch (e) { /* storage penuh */ }
+        } catch (e) { 
+            // Abaikan jika storage browser penuh
+        }
         return list;
     } catch (err) {
         if (err.name === 'AbortError') {
